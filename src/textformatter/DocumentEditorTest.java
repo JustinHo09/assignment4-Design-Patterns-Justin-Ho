@@ -63,5 +63,12 @@ class DocumentEditorTest {
         assertTrue(documentEditor.saveDocument("Markdown"));
     }
 
+    @Test
+    void saveJson() throws IOException {
+        documentEditor.setFormatStyle(new JsonFormat());
+        assertEquals("{\"body\": \"Hey Bro SUI\"}", documentEditor.getTextPreview());
+        assertTrue(documentEditor.saveDocument("Json"));
+    }
+
 
 }
