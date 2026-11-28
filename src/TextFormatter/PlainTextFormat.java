@@ -1,4 +1,4 @@
-package TextFormatter;
+package textformatter;
 
 public class PlainTextFormat implements FormatStyle {
 
