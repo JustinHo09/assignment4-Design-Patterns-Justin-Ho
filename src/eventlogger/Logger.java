@@ -1,11 +1,11 @@
 package eventlogger;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.time.*;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class Logger {
 
@@ -35,6 +35,7 @@ public class Logger {
         if(logs.containsKey(level)) {
             String log = "Level: " + level + "\tTime:" + LocalDateTime.now() + "\tMessage: " + message ;
             logs.get(level).add(log);
+            logQueue.add(log);
             destination.logMessage(log);
             return log;
         }
@@ -52,5 +53,27 @@ public class Logger {
 
     public void setDestination(LogDestination destination){
         this.destination = destination;
+    }
+
+    public boolean archiveLogs(){
+        for (String s : logQueue) {
+            try (FileWriter writer = new FileWriter("log" + LocalDate.now() + ".txt",true)){
+                writer.write("\n" + s);
+            } catch (IOException e) {
+                System.out.println("Error writing the log: "+ e);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void logLevelFilter(String level){
+        if(logs.containsKey(level)) {
+            String result = "";
+            for (String s : logs.get(level)) {
+                result += "\n" + s;
+            }
+            System.out.println(result);
+        }
     }
 }
