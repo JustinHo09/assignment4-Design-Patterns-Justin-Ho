@@ -4,6 +4,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class DocumentEditorTest {
@@ -40,6 +42,26 @@ class DocumentEditorTest {
         assertEquals("<html><body><p>Hey Bro SUI</p></body></html>", documentEditor.getTextPreview());
         documentEditor.setFormatStyle(new PlainTextFormat());
         assertEquals("Hey Bro SUI", documentEditor.getTextPreview());
+    }
+
+    @Test
+    void savePlainText() throws IOException {
+        assertEquals("Hey Bro SUI", documentEditor.getTextPreview());
+        assertTrue(documentEditor.saveDocument("Plain"));
+    }
+
+    @Test
+    void saveHTML() throws IOException {
+        documentEditor.setFormatStyle(new HTMLFormat());
+        assertEquals("<html><body><p>Hey Bro SUI</p></body></html>", documentEditor.getTextPreview());
+        assertTrue(documentEditor.saveDocument("HTML"));
+    }
+
+    @Test
+    void saveMarkdown() throws IOException {
+        documentEditor.setFormatStyle(new MarkdownFormat());
+        assertEquals("***Hey Bro SUI***", documentEditor.getTextPreview());
+        assertTrue(documentEditor.saveDocument("Markdown"));
     }
 
 

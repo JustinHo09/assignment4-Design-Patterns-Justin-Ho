@@ -6,4 +6,9 @@ public class MarkdownFormat implements FormatStyle{
     public String formatText(String text) {
         return "***" + text + "***";
     }
+
+    @Override
+    public String getSaveName() {
+        return ".md";
+    }
 }

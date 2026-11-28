@@ -6,4 +6,9 @@ public class HTMLFormat implements FormatStyle {
     public String formatText(String text) {
         return "<html><body><p>" + text + "</p></body></html>";
     }
+
+    @Override
+    public String getSaveName() {
+        return ".html";
+    }
 }

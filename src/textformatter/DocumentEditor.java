@@ -1,5 +1,8 @@
 package textformatter;
 
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class DocumentEditor {
 
     private String text;
@@ -22,4 +25,13 @@ public class DocumentEditor {
         this.text = text;
     }
 
+    public boolean saveDocument(String fileName) throws IOException {
+        try(FileWriter write = new FileWriter(fileName+style.getSaveName())){
+            write.write(getTextPreview());
+            return true;
+        } catch(IOException e) {
+            System.out.println("Error saving file");
+            return false;
+        }
+    }
 }
