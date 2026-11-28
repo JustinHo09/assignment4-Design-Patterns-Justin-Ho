@@ -1,8 +1,11 @@
 package eventlogger;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.time.*;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Logger {
 
@@ -10,6 +13,7 @@ public class Logger {
     private static final String[] logLevel = {"INFO","DEBUG","ERROR"};
     private HashMap<String,ArrayList<String>> logs;
     private ArrayList<String> logQueue;
+    private LogDestination destination;
 
     private Logger() {
         logs = new HashMap<>();
@@ -17,6 +21,7 @@ public class Logger {
             logs.put(logLevel[i],new ArrayList<String>());
         }
         logQueue = new ArrayList<>();
+        destination = new ConsoleLog();
     }
 
     public static Logger getInstance() {
@@ -26,11 +31,11 @@ public class Logger {
         return loggerInstance;
     }
 
-    public String createLog(String message, String level){
+    public String createLog(String message, String level) throws IOException {
         if(logs.containsKey(level)) {
             String log = "Level: " + level + "\tTime:" + LocalDateTime.now() + "\tMessage: " + message ;
             logs.get(level).add(log);
-            logQueue.add(log);
+            destination.logMessage(log);
             return log;
         }
         System.out.println("Error not valid level");
@@ -43,5 +48,9 @@ public class Logger {
             result += "\n" + s;
         }
         return result;
+    }
+
+    public void setDestination(LogDestination destination){
+        this.destination = destination;
     }
 }
