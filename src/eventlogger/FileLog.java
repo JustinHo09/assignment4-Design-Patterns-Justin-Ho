@@ -5,6 +5,10 @@ import java.io.IOException;
 
 public class FileLog implements LogDestination {
 
+    /**
+     * Writes the log message in a text file.
+     * @param log The log to write
+     */
     @Override
     public void logMessage(String log) {
         try (FileWriter writer = new FileWriter("log.txt",true)){
