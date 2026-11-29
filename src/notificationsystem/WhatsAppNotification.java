@@ -4,14 +4,17 @@ public class WhatsAppNotification extends NotificationDecorator{
 
     private final String name = "WHATSAPP";
 
+    /**
+     * Default Constructor for the notification
+     */
     public WhatsAppNotification() {
 
     }
 
-    public WhatsAppNotification(Notification notificationWrap) {
-        super(notificationWrap);
-    }
-
+    /**
+     * Sends the notification via Whatsapp
+     * @param message The message to send
+     */
     @Override
     public void sendNotification(String message) {
         super.sendNotification(message);
@@ -19,6 +22,10 @@ public class WhatsAppNotification extends NotificationDecorator{
     }
 
 
+    /**
+     * Retrieves the name of the notification type
+     * @return The name of the notification type.
+     */
     @Override
     public String getName(){
         return name;

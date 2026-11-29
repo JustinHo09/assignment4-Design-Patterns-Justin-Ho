@@ -9,12 +9,19 @@ public class NotificationSystem {
     private HashMap<String,NotificationDecorator> approvedNotifications;
     private ArrayList<String> history;
 
+    /**
+     * This is the constructor for the notification system and initializes all the data structures.
+     */
     public NotificationSystem() {
         this.notification = new BasicNotification();
         this.approvedNotifications = new HashMap<>();
         history = new ArrayList<>();
     }
 
+    /**
+     * Enables a notification type for the user to be sent.
+     * @param notificationWrap The notification type to add
+     */
     public void enableNotification(NotificationDecorator notificationWrap) {
         if(!approvedNotifications.containsKey(notificationWrap.getName())) {
             approvedNotifications.put(notificationWrap.getName(), notificationWrap);
@@ -22,6 +29,9 @@ public class NotificationSystem {
         }
     }
 
+    /**
+     * Builds the notification chain and wrapping structure
+     */
     private void constructNotifications(){
         Notification notify = new BasicNotification();
         for (String s : approvedNotifications.keySet()) {
@@ -31,6 +41,10 @@ public class NotificationSystem {
         notification = notify;
     }
 
+    /**
+     * Disables the notification type
+     * @param notificationName The name of the notification type to disable
+     */
     public void disableNotification(String notificationName) {
         if(approvedNotifications.containsKey(notificationName)) {
             approvedNotifications.remove(notificationName);
@@ -40,11 +54,19 @@ public class NotificationSystem {
         }
     }
 
+    /**
+     * Sends the message to all the notification
+     * @param message The message to send
+     */
     public void sendNotification(String message) {
         notification.sendNotification(message);
         history.add(message + "\tChannel(s): " + approvedNotifications.keySet());
     }
 
+    /**
+     * Gets the history of the messages sent and the notification systems used for them
+     * @return A String with the entire notification history
+     */
     public String getHistory(){
         String result = "";
         for(String s : history){
