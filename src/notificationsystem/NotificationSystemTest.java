@@ -14,6 +14,7 @@ class NotificationSystemTest {
         system.enableNotification(new EmailNotification());
         system.enableNotification(new SMSNotification());
         system.enableNotification(new SlackNotification());
+        system.enableNotification(new WhatsAppNotification());
     }
 
     @Test
@@ -31,7 +32,7 @@ class NotificationSystemTest {
     void removeThenAdd(){
         system.disableNotification("SMS");
         system.sendNotification("Hey Test Remove");
-        system.disableNotification("SLACK");
+        system.disableNotification("WHATSAPP");
         system.enableNotification(new SMSNotification());
         system.sendNotification("Hey Test Add");
     }
