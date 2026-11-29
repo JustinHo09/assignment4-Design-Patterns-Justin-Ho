@@ -15,6 +15,9 @@ public class Logger {
     private ArrayList<String> logQueue;
     private LogDestination destination;
 
+    /**
+     *  Constructor for the Logger Singleton
+     */
     private Logger() {
         logs = new HashMap<>();
         for (int i =0; i < logLevel.length; i++) {
@@ -24,6 +27,10 @@ public class Logger {
         destination = new ConsoleLog();
     }
 
+    /**
+     * This retrieves or creates the instance so that only one is made.
+     * @return
+     */
     public static Logger getInstance() {
         if (loggerInstance == null) {
             loggerInstance = new Logger();
@@ -31,7 +38,13 @@ public class Logger {
         return loggerInstance;
     }
 
-    public String createLog(String message, String level) throws IOException {
+    /**
+     * Creates the log using the level and message
+     * @param message The message for the Log
+     * @param level The level of it like ERROR
+     * @return String representing the log
+     */
+    public String createLog(String message, String level) {
         if(logs.containsKey(level)) {
             String log = "Level: " + level + "\tTime:" + LocalDateTime.now() + "\tMessage: " + message ;
             logs.get(level).add(log);
@@ -43,6 +56,10 @@ public class Logger {
         return null;
     }
 
+    /**
+     * Makes a string of the entire log history
+     * @return A string with the entire log history each entry seperated by \n
+     */
     public String logHistory(){
         String result = "";
         for (String s : logQueue) {
@@ -51,10 +68,18 @@ public class Logger {
         return result;
     }
 
+    /**
+     * This sets the destination of the log using the interface implementations
+     * @param destination The implementation of the destination which to write the results to.
+     */
     public void setDestination(LogDestination destination){
         this.destination = destination;
     }
 
+    /**
+     * Creates a text file with all the logs in it.
+     * @return True is successful false if not.
+     */
     public boolean archiveLogs(){
         for (String s : logQueue) {
             try (FileWriter writer = new FileWriter("log" + LocalDate.now() + ".txt",true)){
@@ -67,6 +92,10 @@ public class Logger {
         return true;
     }
 
+    /**
+     * Prints and gives a string of all the logs of a specific level
+     * @param level
+     */
     public void logLevelFilter(String level){
         if(logs.containsKey(level)) {
             String result = "";
